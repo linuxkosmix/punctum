@@ -15,7 +15,7 @@ Gecko underneath, so you can use your sync and extensions (as uBlock Origin) wit
 
 Yep! JSON AND GUI CONSTRUCTOR
 # Gecko Privacy and work
-Gecko underneath, de sure about your privacy 
+Gecko underneath, be sure about your privacy 
 
 ## LICENSE
 
