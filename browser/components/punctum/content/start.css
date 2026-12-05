@@ -1,0 +1,78 @@
+:root {
+  --punctum-accent: #b8c5a0;
+  --punctum-background: #171b18;
+  --punctum-surface: #222823;
+  --punctum-text: #edf1e9;
+  --punctum-opacity: .96;
+  --punctum-radius: 12px;
+  --punctum-font-family: system-ui, sans-serif;
+  --punctum-font-size: 13px;
+  --border: color-mix(in srgb, var(--punctum-text) 12%, transparent);
+  --muted: color-mix(in srgb, var(--punctum-text) 62%, transparent);
+  --card: var(--punctum-surface);
+  font-family: var(--punctum-font-family);
+  font-size: var(--punctum-font-size);
+  color: var(--punctum-text);
+  background: color-mix(in srgb, var(--punctum-background) calc(var(--punctum-opacity) * 100%), transparent);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; border-radius: 8px; background: transparent; padding: 8px 12px; }
+button:hover { background: color-mix(in srgb, var(--punctum-text) 8%, transparent); }
+button:disabled, input:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--punctum-accent); outline-offset: 4px; }
+main { width: min(760px, 100%); margin-inline: auto; padding: clamp(110px, 30vh, 185px) 24px 80px; }
+.identity { display: flex; justify-content: center; align-items: center; gap: 18px; margin-bottom: 56px; color: var(--punctum-accent); font-size: 1.55rem; font-weight: 650; letter-spacing: -.5px; }
+.brand-mark { display: grid; place-items: center; flex-shrink: 0; width: 58px; height: 58px; border-radius: 14px; background: var(--punctum-accent); color: var(--punctum-background); font-family: system-ui, sans-serif; font-size: 42px; font-weight: 750; line-height: 1; letter-spacing: -3px; padding-inline-end: 4px; }
+#search { display: flex; align-items: center; gap: 12px; width: min(506px, 100%); min-height: 52px; margin: 0 auto 46px; padding: 7px 12px 7px 19px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); box-shadow: 0 3px 14px #0000000a; }
+#search:focus-within { outline: 2px solid var(--punctum-accent); outline-offset: 2px; }
+#search input { flex: 1; min-width: 0; width: 100%; background: transparent; border: 0; padding: 7px 0; outline: 0; font-size: 1.15rem; }
+#search input::placeholder { color: var(--muted); opacity: 1; }
+#search button { padding: 5px 8px; color: var(--muted); font-size: 1.4rem; }
+#search-icon { width: 20px; height: 20px; object-fit: contain; }
+#search-symbol { width: 20px; text-align: center; color: var(--punctum-accent); font-size: 1.8rem; }
+#shortcuts { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 18px; margin-inline: auto; }
+.shortcut { position: relative; width: 68px; min-width: 0; }
+.shortcut a { display: flex; align-items: center; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; width: 100%; }
+.shortcut-icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: max(8px, var(--punctum-radius)); border: 1px solid var(--border); background: var(--card); color: var(--punctum-accent); font-size: 1.8rem; font-weight: 650; box-shadow: 0 2px 6px #0000000a; }
+.shortcut-icon img { width: 36px; height: 36px; object-fit: contain; -moz-context-properties: fill; fill: var(--punctum-accent); }
+.shortcut a:hover .shortcut-icon { background: color-mix(in srgb, var(--punctum-accent) 15%, var(--punctum-surface)); }
+.shortcut-name { width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; line-height: 1.5; }
+.shortcut-remove { position: absolute; inset-block-start: -8px; inset-inline-end: -4px; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid var(--border); color: var(--punctum-text); background: var(--punctum-surface); opacity: 0; }
+.shortcut:hover .shortcut-remove, .shortcut:focus-within .shortcut-remove { opacity: 1; }
+.shortcut-add { display: grid; place-items: center; width: 64px; height: 64px; padding: 0; }
+.shortcut-add span { display: grid; place-items: center; width: 40px; height: 40px; background: var(--punctum-accent); color: var(--punctum-background); border-radius: 50%; font-size: 2rem; }
+#customize { position: fixed; inset-inline-end: 22px; inset-block-end: 22px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; background: var(--punctum-accent); color: var(--punctum-background); border-radius: 50%; font-size: 1.6rem; }
+#customize svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.weather-card { position: absolute; inset-block-start: 24px; inset-inline-end: 24px; width: 160px; padding: 10px 12px 12px; border: 1px solid var(--border); border-radius: max(12px, var(--punctum-radius)); background: var(--card); box-shadow: 0 2px 6px #0000000a; }
+.weather-heading { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+#weather-city { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .92rem; color: var(--muted); }
+#weather-edit { padding: 0 5px 6px; font-size: 1.4rem; line-height: 1; }
+.weather-summary { display: flex; align-items: center; gap: 10px; min-height: 56px; margin-top: 6px; }
+.weather-icon { display: grid; place-items: center; flex-shrink: 0; width: 38px; height: 38px; border-radius: 12px; background: color-mix(in srgb, var(--punctum-accent) 12%, transparent); color: var(--punctum-accent); font-size: 1.8rem; }
+.weather-icon svg, #weather-edit svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#weather-edit svg { width: 18px; height: 18px; }
+.weather-temperature { display: block; font-size: 1.5rem; font-weight: 650; }
+.weather-range { display: block; font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.weather-summary button { padding: 0; font-size: .9rem; text-align: start; }
+#weather-credit { display: block; width: max-content; margin-top: 4px; color: var(--muted); font-size: .65rem; text-decoration: none; }
+#weather-credit:hover { text-decoration: underline; }
+#status { text-align: center; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; margin-top: 24px; }
+#status:empty, .form-error:empty { display: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+dialog { color: var(--punctum-text); background: var(--punctum-surface); border: 1px solid var(--border); border-radius: max(10px, var(--punctum-radius)); width: min(380px, calc(100vw - 32px)); padding: 24px; box-shadow: 0 15px 70px #0005; }
+dialog::backdrop { background: #0007; }
+dialog h1 { font-size: 1.3rem; margin: 0 0 20px; font-weight: 600; }
+dialog label { display: flex; flex-direction: column; gap: 7px; margin-block: 14px; }
+dialog input { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--punctum-background); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
+.primary { background: var(--punctum-accent); color: var(--punctum-background); }
+.primary:hover { background: var(--punctum-accent); filter: brightness(1.1); }
+.form-error, .muted { font-size: .9rem; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+#city-results { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; }
+#city-results button { text-align: start; border: 1px solid var(--border); }
+@media (max-width: 480px) { main { padding-inline: 18px; padding-top: 180px; } .identity { margin-bottom: 36px; } #shortcuts { gap: 16px; } }
+@media (hover: none) { .shortcut-remove { opacity: 1; } }

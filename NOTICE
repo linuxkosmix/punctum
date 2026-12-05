@@ -1,0 +1,22 @@
+Punctum is a modified application based on Mozilla Firefox and Gecko.
+
+The GNU GPL version 3 is provided in LICENSE. Original Punctum files without
+a separate license notice are licensed under GPL-3.0-only.
+
+Files carrying Mozilla Public License notices and the Mozilla source changes
+in patches/punctum-integration.patch remain available under MPL-2.0, whose
+full text is in LICENSES/MPL-2.0.txt. Compatible MPL-covered code is also
+distributed under GPL-3.0-only as part of the combined Punctum work pursuant
+to MPL 2.0 section 3.3. Existing copyright and license notices are preserved.
+This does not relicense third-party code or code marked as incompatible
+with secondary licenses. See docs/licensing.md for the scope of each license.
+
+LICENSES/MOZILLA-NOTICE.txt preserves the original Mozilla root notice.
+Its toolkit/content/license.html path refers to the license page generated
+inside a complete Mozilla build, not a file in this source overlay.
+The pinned Mozilla sources include toolkit/content/license.html.mako and
+toolkit/content/licenses/ for upstream and third-party license notices.
+The resulting application's upstream notices are available at about:license.
+
+No rights or licenses to Mozilla, Firefox, or other third-party trademarks
+are granted by this distribution. Punctum is independent of Mozilla.

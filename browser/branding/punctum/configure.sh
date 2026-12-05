@@ -1,0 +1,2 @@
+MOZ_APP_DISPLAYNAME=Punctum
+MOZ_MACBUNDLE_ID=org.punctum.browser

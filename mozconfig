@@ -1,0 +1,17 @@
+# Full native build. No dependency on an installed Firefox.
+ac_add_options --enable-project=browser
+ac_add_options --with-branding=browser/branding/punctum
+ac_add_options --with-app-name=punctum
+ac_add_options --with-app-basename=Punctum
+export MOZ_APP_REMOTINGNAME=punctum
+ac_add_options --enable-optimize
+ac_add_options --disable-debug
+ac_add_options --disable-debug-symbols
+ac_add_options --disable-tests
+ac_add_options --disable-crashreporter
+ac_add_options --disable-updater
+ac_add_options --enable-linker=lld
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/../../obj-punctum
+mk_add_options MOZ_PARALLEL_BUILD=4
+# Use Mozilla's downloaded toolchains and Linux sysroot, without system installs.
+ac_add_options --enable-bootstrap

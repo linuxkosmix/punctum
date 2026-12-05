@@ -1,0 +1,8 @@
+{
+  "version": "161.0.1",
+  "url": "https://archive.mozilla.org/pub/firefox/releases/161.0.1/source/firefox-161.0.1.source.tar.xz",
+  "sha256": "6b87d451c34a5d9887ba8943fd422b41178c0ec8e7fe5e06e96a9d7689947967",
+  "sourceDirectory": "firefox-161.0.1",
+  "application": "punctum",
+  "applicationId": "{ec8030f7-c20a-464f-9b0e-13a3a9e97384}"
+}

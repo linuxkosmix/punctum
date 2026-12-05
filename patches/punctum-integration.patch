@@ -1,0 +1,66 @@
+--- a/browser/base/content/browser-commands.js
++++ b/browser/base/content/browser-commands.js
+@@ -227,7 +227,11 @@
+ 
+   openTab({ event, url } = {}) {
+     let werePassedURL = !!url;
+-    url ??= BROWSER_NEW_TAB_URL;
++    url ??=
++      BROWSER_NEW_TAB_URL === "about:newtab" &&
++      !PrivateBrowsingUtils.isWindowPrivate(window)
++        ? "chrome://punctum/content/start.xhtml"
++        : BROWSER_NEW_TAB_URL;
+     let searchClipboard =
+       event?.button == 1 &&
+       Services.prefs.getBoolPref("middlemouse.paste") &&
+--- a/browser/base/content/browser-init.js
++++ b/browser/base/content/browser-init.js
+@@ -743,6 +743,13 @@
+     });
+ 
+     Referrals.maybeLockPref();
++
++    try {
++      ChromeUtils.importESModule("resource:///modules/punctum/PunctumShell.sys.mjs")
++        .PunctumShell.init(window).catch(console.error);
++    } catch (error) {
++      console.error("Punctum frontend could not load", error);
++    }
+ 
+     this.delayedStartupFinished = true;
+     _resolveDelayedStartup();
+--- a/browser/components/moz.build
++++ b/browser/components/moz.build
+@@ -146,3 +146,6 @@
+ MARIONETTE_MANIFESTS += ["tests/marionette/manifest.toml"]
+ 
+ XPCSHELL_TESTS_MANIFESTS += ["tests/unit/xpcshell.toml"]
++
++# Punctum application frontend
++DIRS += ["punctum"]
+--- a/browser/installer/package-manifest.in
++++ b/browser/installer/package-manifest.in
+@@ -220,6 +220,11 @@
+ @RESPATH@/browser/confused_fox.pdf
+ @RESPATH@/browser/blank.pdf
+ #endif
++
++; Punctum application resources
++@RESPATH@/browser/chrome/punctum@JAREXT@
++@RESPATH@/browser/chrome/punctum.manifest
++@RESPATH@/browser/@PREF_DIR@/punctum-prefs.js
+ 
+ ; [Browser Chrome Files]
+ @RESPATH@/browser/chrome.manifest
+--- a/browser/moz.configure
++++ b/browser/moz.configure
+@@ -11,7 +11,8 @@
+ imply_option("MOZ_PROFILE_MIGRATOR", True)
+ 
+ 
+-imply_option("MOZ_APP_VENDOR", "Mozilla")
++imply_option("MOZ_APP_VENDOR", "Punctum")
++imply_option("MOZ_APP_PROFILE", "punctum")
+ imply_option("MOZ_APP_ID", "{ec8030f7-c20a-464f-9b0e-13a3a9e97384}")
+ # Include the DevTools client, not just the server (which is the default)
+ imply_option("MOZ_DEVTOOLS", "all")

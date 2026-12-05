@@ -1,0 +1,166 @@
+/* Punctum's application chrome; no web content styles are affected. */
+:root[punctum-active] {
+  font-family: var(--punctum-font-family, system-ui, sans-serif);
+  font-size: var(--punctum-font-size, 13px);
+  --punctum-border: color-mix(in srgb, var(--punctum-text) 12%, transparent);
+  --punctum-muted: color-mix(in srgb, var(--punctum-text) 50%, transparent);
+  --punctum-panel: var(--punctum-surface);
+  --toolbar-bgcolor: var(--punctum-background);
+  --toolbar-color: var(--punctum-text);
+  --toolbar-field-background-color: var(--punctum-surface);
+  --toolbar-field-color: var(--punctum-text);
+  --toolbar-field-focus-background-color: var(--punctum-surface);
+  --toolbar-field-focus-color: var(--punctum-text);
+  --toolbar-field-border-color: var(--punctum-border);
+  --toolbar-field-focus-border-color: var(--punctum-accent);
+  --toolbarbutton-icon-fill: var(--punctum-text);
+  --chrome-content-separator-color: var(--punctum-border);
+  --focus-outline-color: var(--punctum-accent);
+  background: var(--punctum-background) !important;
+}
+:root[punctum-active] #TabsToolbar { display: none !important; }
+:root[punctum-active] #navigator-toolbox { background: var(--punctum-background) !important; border-bottom: 0 !important; }
+:root[punctum-active] #browser { background: var(--punctum-background); }
+:root[punctum-active] #nav-bar {
+  font-family: var(--punctum-font-family, system-ui, sans-serif) !important;
+  font-size: var(--punctum-font-size, 13px) !important;
+  width: 100%; min-width: 0; min-height: 48px; box-sizing: border-box;
+  background: var(--punctum-panel) !important; color: var(--punctum-text) !important;
+  border: 0 !important; box-shadow: none !important;
+}
+:root[punctum-active] #urlbar-background { border-radius: var(--punctum-radius) !important; }
+:root[punctum-active] #tabbrowser-tabbox { min-width: 120px; }
+:root[punctum-active][punctum-startpage] {
+  --tabpanel-background-color: transparent !important;
+  background: transparent !important;
+}
+:root[punctum-active][punctum-startpage] :is(#browser, #tabbrowser-tabbox, #tabbrowser-tabpanels, .browserSidebarContainer, .browserContainer, .browserStack) { background: transparent !important; }
+:root[punctum-active][punctum-startpage] > body { background: transparent !important; }
+browser[punctum-startpage-browser] { background: transparent !important; color-scheme: inherit !important; }
+.punctum-ui {
+  font-family: var(--punctum-font-family, system-ui, sans-serif);
+  font-size: var(--punctum-font-size, 13px); line-height: 1.5; color: var(--punctum-text);
+  box-sizing: border-box; text-align: start;
+}
+.punctum-ui *, .punctum-ui *::before, .punctum-ui *::after { box-sizing: border-box; }
+.punctum-ui [hidden], .punctum-zone[hidden] { display: none !important; }
+.punctum-ui button, :is(.punctum-module, #punctum-editor) :is(input, select, textarea) { font: inherit; color: inherit; }
+.punctum-ui button { appearance: none; border: 1px solid transparent; background: transparent; padding: 8px 10px; border-radius: 7px; cursor: pointer; margin: 0; line-height: 1.35; }
+.punctum-ui button:hover { background: color-mix(in srgb, var(--punctum-text) 7%, transparent); }
+.punctum-ui button:disabled { opacity: .3; cursor: default; }
+.punctum-ui :focus-visible { outline: 2px solid var(--punctum-accent); outline-offset: 2px; }
+:is(.punctum-module, #punctum-editor) :is(input, select, textarea) { background: var(--punctum-background); border: 1px solid var(--punctum-border); border-radius: 6px; padding: 7px; min-width: 0; }
+:is(.punctum-module, #punctum-editor) input { accent-color: var(--punctum-accent); }
+:is(.punctum-module, #punctum-editor) input[type="checkbox"] { margin-inline-start: auto; width: 16px; height: 16px; }
+.punctum-ui h1, .punctum-ui h2, .punctum-ui h3, .punctum-ui p { margin: 0; }
+.punctum-zone { background: var(--punctum-panel); flex-shrink: 0; }
+#punctum-left, #punctum-right { display: flex; flex-direction: column; width: var(--punctum-sidebar-width); min-width: 180px; padding: 16px 12px 10px; gap: 20px; overflow: auto; border-inline-end: 1px solid var(--punctum-border); }
+#punctum-right { border-inline-start: 1px solid var(--punctum-border); border-inline-end: 0; }
+#punctum-top, #punctum-bottom { display: flex; flex-direction: column; width: 100%; }
+#punctum-bottom { border-top: 1px solid var(--punctum-border); }
+#punctum-top > .punctum-module, #punctum-bottom > .punctum-module { padding: 6px 16px; }
+.punctum-module { min-width: 0; flex-shrink: 0; }
+.punctum-module-spacer { flex: 1 1 12px; }
+.punctum-module-tabs { flex: 0 1 auto; min-height: 80px; overflow: auto; }
+.punctum-brand { display: flex; align-items: center; gap: 9px; font-size: calc(var(--punctum-font-size, 13px) * 1.46) !important; font-weight: 620; letter-spacing: -.8px; padding-inline: 5px !important; }
+.punctum-mark { display: grid; place-items: center; width: 30px; height: 30px; background: var(--punctum-accent); color: var(--punctum-background); border-radius: 9px 9px 3px 9px; font-size: 24px; font-weight: 650; }
+.punctum-eyebrow { display: block; font-size: 9px; font-weight: 600; letter-spacing: 1.5px; color: var(--punctum-muted); padding: 9px 8px; }
+.punctum-section-heading { display: flex; justify-content: space-between; align-items: center; padding-inline-start: 8px; margin-bottom: 5px; color: var(--punctum-muted); font-size: calc(var(--punctum-font-size, 13px) * .85); }
+.punctum-icon-button { font-size: 20px !important; padding: 4px 9px !important; }
+.punctum-tab-list { display: flex; flex-direction: column; gap: 4px; }
+.punctum-tab { display: flex; align-items: center; border: 1px solid transparent; border-radius: var(--punctum-radius); min-width: 0; }
+.punctum-tab[data-selected="true"] { background: color-mix(in srgb, var(--punctum-accent) 12%, transparent); border-color: color-mix(in srgb, var(--punctum-accent) 16%, transparent); }
+.punctum-tab-select { flex: 1; text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding-block: 10px !important; }
+.punctum-tab-select::before { content: "·"; color: var(--punctum-accent); font-size: 18px; padding-inline-end: 8px; }
+.punctum-tab-close { font-size: 17px !important; color: var(--punctum-muted) !important; padding: 5px 8px !important; }
+.punctum-bookmark-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.punctum-bookmark-row { display: flex; align-items: center; max-width: 100%; min-width: 0; }
+.punctum-bookmark { display: flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; text-align: start; font-size: calc(var(--punctum-font-size, 13px) * .85) !important; padding: 6px !important; }
+.punctum-ui .punctum-bookmark-remove { flex-shrink: 0; padding: 4px; font-size: 16px; color: var(--punctum-muted); }
+.punctum-bookmark-form { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; max-width: 320px; }
+.punctum-bookmark-form label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; }
+.punctum-bookmark-form input { width: 100%; }
+.punctum-bookmark-actions { display: flex; flex-wrap: wrap; gap: 4px; font-size: 11px; }
+.punctum-bookmark-message { font-size: 11px; overflow-wrap: anywhere; margin-top: 8px !important; }
+.punctum-bookmark-message:empty { display: none; }
+.punctum-bookmark-list > .punctum-muted { padding: 6px 8px; }
+.punctum-site-icon { display: inline-grid; place-items: center; flex-shrink: 0; width: 23px; height: 23px; border: 1px solid var(--punctum-border); border-radius: 6px; color: var(--punctum-accent); font-weight: 650; }
+.punctum-module-tools { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--punctum-border); padding-top: 10px; }
+.punctum-module-tools > button { text-align: start; font-size: calc(var(--punctum-font-size, 13px) * .92); color: var(--punctum-muted); }
+.punctum-module-clock { display: flex; align-items: center; gap: 10px; }
+.punctum-clock { font-variant-numeric: tabular-nums; color: var(--punctum-accent); font-size: 11px; }
+.punctum-clock-caption { color: var(--punctum-muted); font-size: 10px; }
+#punctum-top .punctum-tab-list, #punctum-bottom .punctum-tab-list, #punctum-top .punctum-module-tools, #punctum-bottom .punctum-module-tools { flex-direction: row; overflow: auto; }
+#punctum-top .punctum-tab, #punctum-bottom .punctum-tab { min-width: 130px; max-width: 230px; }
+#punctum-top .punctum-section-heading, #punctum-bottom .punctum-section-heading { float: inline-start; margin-inline-end: 10px; }
+.punctum-recovery { align-self: center; color: var(--punctum-accent) !important; font-size: 20px !important; margin-inline: 3px !important; }
+.punctum-editor-backdrop { position: fixed; inset: 0; z-index: 2147482999; background: #0006; }
+:root[punctum-startpage] .punctum-editor-backdrop { background: transparent; }
+#punctum-editor {
+  position: fixed; z-index: 2147483000; inset-block: 12px; inset-inline-end: 12px;
+  width: min(810px, calc(100vw - 24px)); display: flex; flex-direction: column;
+  border: 1px solid var(--punctum-border); border-radius: 18px; background: var(--punctum-surface);
+  box-shadow: 0 20px 100px #0008; overflow: hidden;
+}
+.punctum-editor-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 28px 30px 22px; }
+.punctum-editor-header .punctum-eyebrow { padding: 0 0 14px; color: var(--punctum-accent); }
+.punctum-editor-header h1 { font-weight: 500; font-size: 24px; }
+.punctum-editor-header p { color: var(--punctum-muted); font-size: 12px; margin-top: 8px; }
+.punctum-editor-tabs { display: flex; flex-wrap: wrap; padding-inline: 26px; gap: 16px; border-bottom: 1px solid var(--punctum-border); }
+.punctum-editor-tabs button { border-radius: 0; padding: 12px 5px; color: var(--punctum-muted); font-size: 12px; }
+.punctum-editor-tabs button[aria-current="page"] { border-bottom-color: var(--punctum-accent); color: var(--punctum-accent); }
+.punctum-editor-content { flex: 1; min-height: 0; overflow: auto; padding: 24px 30px; }
+.punctum-editor-content h2 { font-size: 15px; font-weight: 500; margin-bottom: 8px; }
+.punctum-muted { color: var(--punctum-muted); font-size: 11px; overflow-wrap: anywhere; }
+.punctum-layout-board { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.punctum-builder-zone { min-width: 0; border: 1px dashed var(--punctum-border); background: color-mix(in srgb, var(--punctum-background) 35%, transparent); border-radius: 12px; padding: 10px; }
+.punctum-builder-zone[data-zone="top"], .punctum-builder-zone[data-zone="bottom"] { grid-column: 1 / -1; }
+.punctum-builder-zone[data-dragover="true"] { border-color: var(--punctum-accent); }
+.punctum-builder-zone h3 { font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--punctum-muted); margin: 1px 3px 10px; }
+.punctum-module-card { padding: 10px; margin-top: 8px; background: var(--punctum-surface); border: 1px solid var(--punctum-border); border-radius: 8px; }
+.punctum-module-card[data-disabled="true"] { opacity: .5; }
+.punctum-card-heading { display: flex; align-items: center; gap: 8px; }
+.punctum-card-heading strong { font-size: 11px; font-weight: 500; }
+.punctum-grip { color: var(--punctum-muted); cursor: grab; }
+.punctum-module-card p { color: var(--punctum-muted); font-size: 10px; margin: 5px 0 9px; }
+.punctum-card-controls { display: flex; gap: 3px; }
+.punctum-card-controls select { flex: 1; font-size: 10px; padding: 4px; }
+.punctum-card-controls button { border-color: var(--punctum-border); padding: 3px 7px; }
+.punctum-empty-zone { color: var(--punctum-muted); font-size: 11px; padding: 16px; text-align: center; }
+.punctum-add-module { display: flex; margin-top: 14px; gap: 10px; }
+.punctum-add-module select { flex: 1; }
+.punctum-add-module button { border-color: var(--punctum-border); }
+.punctum-editor-footer { display: flex; align-items: center; padding: 16px 24px; border-top: 1px solid var(--punctum-border); gap: 10px; }
+.punctum-editor-footer > span { flex: 1; color: var(--punctum-muted); font-size: 10px; }
+.punctum-ui .punctum-primary { background: var(--punctum-accent); color: var(--punctum-background); font-size: 11px; font-weight: 600; padding: 10px 14px; }
+.punctum-ui .punctum-primary:hover { filter: brightness(1.1); }
+.punctum-message { color: var(--punctum-accent); padding: 0 30px 12px; font-size: 11px; overflow-wrap: anywhere; }
+.punctum-message:empty { display: none; }
+.punctum-presets { display: flex; gap: 12px; margin: 20px 0 26px; }
+.punctum-ui .punctum-preset { flex: 1; text-align: start; height: 90px; border: 1px solid var(--punctum-border); padding: 16px; border-radius: 12px; display: flex; align-items: flex-end; }
+.punctum-ui .punctum-preset-forest { background: #171b18; color: #b8c5a0; }
+.punctum-ui .punctum-preset-graphite { background: #19191e; color: #b9b8f5; }
+.punctum-ui .punctum-preset-paper { background: #e9ebe3; color: #4e664a; }
+.punctum-theme-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.punctum-font-field { grid-column: 1 / -1; flex-direction: column; align-items: stretch !important; }
+.punctum-font-field select { width: 100%; }
+.punctum-start-fields { display: grid; gap: 12px; margin-block: 20px; }
+.punctum-field { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; border: 1px solid var(--punctum-border); padding: 14px; border-radius: 10px; font-size: calc(var(--punctum-font-size, 13px) * .85); }
+.punctum-field > span:first-child { flex: 1; }
+.punctum-field input[type="color"] { width: 32px; height: 30px; padding: 2px; cursor: pointer; }
+.punctum-color-value { color: var(--punctum-muted); font-family: monospace; font-size: 10px; }
+.punctum-range-field { grid-column: 1 / -1; }
+.punctum-range-field input { width: 46%; border: 0; padding: 0; }
+.punctum-range-field output { width: 48px; text-align: end; color: var(--punctum-accent); }
+.punctum-json { width: 100%; min-height: 360px; height: 48vh; resize: vertical; font: 11px/1.7 "JetBrains Mono", monospace !important; tab-size: 2; padding: 18px !important; margin-top: 16px; }
+.punctum-json-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.punctum-json-actions > button { border-color: var(--punctum-border); font-size: 11px; }
+.punctum-json-actions > input { max-width: 235px; font-size: 10px; }
+:root[punctum-density="compact"] .punctum-tab-select { padding-block: 5px !important; }
+:root[punctum-density="compact"] #punctum-left, :root[punctum-density="compact"] #punctum-right { gap: 10px; padding-top: 8px; }
+:root[inDOMFullscreen] .punctum-zone, :root[inDOMFullscreen] .punctum-recovery { display: none !important; }
+@media (max-width: 760px) {
+  #punctum-left, #punctum-right { width: 180px; }
+  .punctum-editor-header, .punctum-editor-content { padding: 18px; }
+  .punctum-theme-fields { grid-template-columns: 1fr; }
+}

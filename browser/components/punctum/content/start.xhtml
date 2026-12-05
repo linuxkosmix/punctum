@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src chrome:; style-src chrome:; img-src chrome: resource: data: moz-anno: moz-extension: page-icon:; connect-src https://geocoding-api.open-meteo.com https://api.open-meteo.com; base-uri 'none'; form-action 'none'"/>
+    <title>Новая вкладка</title>
+    <link rel="icon" href="chrome://punctum/content/mark.svg"/>
+    <link rel="stylesheet" href="chrome://punctum/content/start.css"/>
+    <script src="chrome://punctum/content/start.js" defer="defer"></script>
+  </head>
+  <body>
+    <aside id="weather" class="weather-card" aria-label="Погода" hidden="hidden">
+      <div class="weather-heading"><span id="weather-city">Погода</span><button id="weather-edit" type="button" title="Выбрать город" aria-label="Выбрать город"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></button></div>
+      <div id="weather-summary" class="weather-summary"><span class="weather-icon" aria-hidden="true">☁</span><button id="weather-choose" type="button">Выбрать город</button></div>
+      <a id="weather-credit" href="https://open-meteo.com/" hidden="hidden">Open-Meteo</a>
+    </aside>
+    <main>
+      <div class="identity" aria-label="Punctum"><span class="brand-mark" aria-hidden="true">p·</span><span>punctum</span></div>
+      <form id="search" role="search" aria-label="Поиск" hidden="hidden">
+        <span id="search-symbol" aria-hidden="true">⌕</span><img id="search-icon" alt="" hidden="hidden"/>
+        <label class="visually-hidden" for="search-input">Поиск или адрес</label>
+        <input id="search-input" type="text" placeholder="Поиск или адрес" autocomplete="off" spellcheck="false" required="required"/>
+        <button type="submit" title="Перейти" aria-label="Перейти">→</button>
+      </form>
+      <nav id="shortcuts" aria-label="Закладки" hidden="hidden"></nav>
+      <p id="status" role="alert"></p>
+    </main>
+    <button id="customize" type="button" title="Настроить новую вкладку" aria-label="Настроить новую вкладку"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15z"/></svg></button>
+    <dialog id="bookmark-dialog" aria-labelledby="bookmark-title">
+      <form id="bookmark-form">
+        <h1 id="bookmark-title">Добавить закладку</h1>
+        <label>Название<input id="bookmark-name" type="text" required="required" maxlength="80" autocomplete="off"/></label>
+        <label>Адрес<input id="bookmark-url" type="url" required="required" maxlength="2048" placeholder="https://example.com/" autocomplete="off"/></label>
+        <p id="bookmark-error" class="form-error" role="alert"></p>
+        <div class="dialog-actions"><button id="bookmark-cancel" type="button">Отмена</button><button type="submit" class="primary">Добавить</button></div>
+      </form>
+    </dialog>
+    <dialog id="city-dialog" aria-labelledby="city-title">
+      <form id="city-form">
+        <h1 id="city-title">Город для погоды</h1>
+        <label>Название города<input id="city-name" type="search" required="required" minlength="2" maxlength="100" autocomplete="off"/></label>
+        <p class="muted">Поиск города и прогноз — Open-Meteo.</p>
+        <div class="dialog-actions"><button id="city-cancel" type="button">Закрыть</button><button type="submit" class="primary">Найти</button></div>
+      </form>
+      <p id="city-status" class="form-error" role="status"></p>
+      <div id="city-results"></div>
+    </dialog>
+  </body>
+</html>

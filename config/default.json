@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "theme": {
+    "mode": "dark",
+    "accent": "#b8c5a0",
+    "background": "#171b18",
+    "surface": "#222823",
+    "text": "#edf1e9",
+    "opacity": 0.96,
+    "radius": 12,
+    "sidebarWidth": 240,
+    "density": "comfortable",
+    "fontFamily": "system-ui",
+    "fontSize": 13
+  },
+  "modules": [
+    {
+      "id": "identity",
+      "type": "brand",
+      "zone": "left",
+      "enabled": true
+    },
+    {
+      "id": "address",
+      "type": "navigation",
+      "zone": "top",
+      "enabled": true
+    },
+    {
+      "id": "quicklinks",
+      "type": "bookmarks",
+      "zone": "left",
+      "enabled": true
+    },
+    {
+      "id": "open-tabs",
+      "type": "tabs",
+      "zone": "left",
+      "enabled": true
+    },
+    {
+      "id": "space",
+      "type": "spacer",
+      "zone": "left",
+      "enabled": true
+    },
+    {
+      "id": "utilities",
+      "type": "tools",
+      "zone": "left",
+      "enabled": true
+    },
+    {
+      "id": "time",
+      "type": "clock",
+      "zone": "bottom",
+      "enabled": true
+    }
+  ],
+  "bookmarks": [
+    {
+      "title": "MDN",
+      "url": "https://developer.mozilla.org/"
+    },
+    {
+      "title": "GitHub",
+      "url": "https://github.com/"
+    },
+    {
+      "title": "Wikipedia",
+      "url": "https://www.wikipedia.org/"
+    }
+  ],
+  "newTab": {
+    "search": true,
+    "bookmarks": true,
+    "weather": true,
+    "weatherLocation": null
+  }
+}

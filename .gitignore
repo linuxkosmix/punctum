@@ -1,0 +1,25 @@
+.cache/
+.mozbuild/
+upstream/
+obj-punctum/
+dist/
+__pycache__/
+*.pyc
+test-results/
+.DS_Store
+
+# Local build and verification helpers are not part of the published sources.
+/tools/
+/tests/
+/punctum
+/packaging/
+/build/
+/zypper/
+
+# Local agent settings and credentials.
+/.agents/
+/.codex/
+/.aws/
+.env
+.env.*
+!.env.example

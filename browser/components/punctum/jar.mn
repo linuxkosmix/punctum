@@ -1,0 +1,7 @@
+punctum.jar:
+% content punctum %content/punctum/
+  content/punctum/shell.css       (content/shell.css)
+  content/punctum/start.xhtml     (content/start.xhtml)
+  content/punctum/start.css       (content/start.css)
+  content/punctum/start.js        (content/start.js)
+  content/punctum/mark.svg        (content/mark.svg)
