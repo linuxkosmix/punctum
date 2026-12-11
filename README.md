@@ -1,7 +1,7 @@
 ## punctum
 <img width="1313" height="654" alt="image" src="https://github.com/user-attachments/assets/c844cdc9-d1a4-43d6-860b-a95f8987928d" />
 
-Punctum: A modular customizable build on firefox and Gecko browser. Your fell. Punctum.
+Punctum: A modular customizable build on firefox and Gecko browser. Your feel. Punctum.
 # Full customizable, full yours 
 Just open constructor menu 
 <img width="1314" height="655" alt="image" src="https://github.com/user-attachments/assets/01437390-8d4f-4062-a549-4e20382c2d81" />
