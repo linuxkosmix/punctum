@@ -1,0 +1,104 @@
+From da0014b01a13846608733cc066a02d67ae7d74d3 Mon Sep 17 00:00:00 2001
+From: Ryan Hunt <rhunt@eqrion.net>
+Date: Tue, 8 Dec 2026 21:26:16 +0000
+Subject: [PATCH] Bug 2095752 - Harden baseline frame size checks. r=jseward
+
+Differential Revision: https://phabricator.services.mozilla.com/D346304
+---
+ js/src/wasm/WasmBCDefs.h            |  8 ++++++++
+ js/src/wasm/WasmBaselineCompile.cpp | 14 ++++++++++----
+ 2 files changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/js/src/wasm/WasmBCDefs.h b/js/src/wasm/WasmBCDefs.h
+index b44e91e286930..ccbf192af790e 100644
+--- a/js/src/wasm/WasmBCDefs.h
++++ b/js/src/wasm/WasmBCDefs.h
+@@ -47,6 +47,7 @@
+ #include "js/ScalarType.h"
+ #include "util/Memory.h"
+ #include "wasm/WasmCodegenTypes.h"
++#include "wasm/WasmConstants.h"
+ #include "wasm/WasmDebugFrame.h"
+ #include "wasm/WasmGC.h"
+ #include "wasm/WasmGcObject.h"
+@@ -56,6 +57,7 @@
+ #include "wasm/WasmSignalHandlers.h"
+ #include "wasm/WasmStubs.h"
+ #include "wasm/WasmValidate.h"
++#include "wasm/WasmValue.h"
+ 
+ namespace js {
+ namespace wasm {
+@@ -161,6 +163,12 @@ enum class RhsDestOp { True = true };
+ 
+ static constexpr size_t MaxPushesPerOpcode = 10;
+ 
++static constexpr uint64_t MaxUncheckedFramePushed =
++    uint64_t(MaxFrameSize) +
++    uint64_t(MaxFunctionBytes) * MaxPushesPerOpcode * sizeof(V128);
++static_assert(MaxUncheckedFramePushed <= UINT32_MAX,
++              "frame height arithmetic must not overflow uint32_t");
++
+ }  // namespace wasm
+ }  // namespace js
+ 
+diff --git a/js/src/wasm/WasmBaselineCompile.cpp b/js/src/wasm/WasmBaselineCompile.cpp
+index cefd0ed87d8e6..193a542d27486 100644
+--- a/js/src/wasm/WasmBaselineCompile.cpp
++++ b/js/src/wasm/WasmBaselineCompile.cpp
+@@ -2048,7 +2048,7 @@ bool BaseCompiler::pushStackResultsForWasmCall(const ResultType& type,
+ 
+   *loc = StackResultsLoc(bytes, count, height);
+ 
+-  return true;
++  return checkStackHeight();
+ }
+ 
+ // After a call, some results may be written to the stack result locations that
+@@ -4871,7 +4871,7 @@ bool BaseCompiler::emitTryTable() {
+   MOZ_ASSERT(stk_.length() == controlItem().stackSize);
+ 
+   // Emit a landing pad that exceptions will jump into. Jump over it for now.
+-  Label skipLandingPad;
++  NonAssertingLabel skipLandingPad;
+   masm.jump(&skipLandingPad);
+ 
+   StackHeight prePadHeight = fr.stackHeight();
+@@ -4934,7 +4934,7 @@ bool BaseCompiler::emitTryTable() {
+ 
+     // Load the tag for this catch and compare it against the exception's tag.
+     // If they don't match, skip to the next catch handler.
+-    Label skipCatch;
++    NonAssertingLabel skipCatch;
+     loadTag(instance, tryTableCatch.tagIndex, catchTag);
+     masm.branchPtr(Assembler::NotEqual, exnTag, catchTag, &skipCatch);
+ 
+@@ -5009,6 +5009,10 @@ bool BaseCompiler::emitTryTable() {
+     // exception
+     freePtr(data);
+ 
++    if (!checkStackHeight()) {
++      return false;
++    }
++
+     // Capture the exnref if it has been requested, or else free it.
+     if (tryTableCatch.captureExnRef) {
+       pushRef(exn);
+@@ -5241,7 +5245,7 @@ bool BaseCompiler::emitCatch() {
+   }
+   freePtr(data);
+ 
+-  return true;
++  return checkStackHeight();
+ }
+ 
+ bool BaseCompiler::emitCatchAll() {
+@@ -12957,6 +12961,8 @@ void BaseCompiler::performRegisterLeakCheck() {
+ }
+ 
+ void BaseCompiler::assertStackInvariants() const {
++  MOZ_ASSERT(fr.maxFramePushed() <= MaxUncheckedFramePushed);
++
+   if (deadCode_) {
+     // Nonlocal control flow can pass values in stack locations in a way that
+     // isn't accounted for by the value stack.  In dead code, which occurs

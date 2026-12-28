@@ -1,8 +1,9 @@
 {
-  "version": "161.0.1",
-  "url": "https://archive.mozilla.org/pub/firefox/releases/161.0.1/source/firefox-161.0.1.source.tar.xz",
-  "sha256": "6b87d451c34a5d9887ba8943fd422b41178c0ec8e7fe5e06e96a9d7689947967",
-  "sourceDirectory": "firefox-161.0.1",
+  "version": "162.0.2",
+  "url": "https://archive.mozilla.org/pub/firefox/releases/162.0.2/source/firefox-162.0.2.source.tar.xz",
+  "sha256": "179f6e2001555ac363f766f7cd1d846799e134b45f27edf870491ad776fd33e9",
+  "sha512": "312432a0453baa759c94f2470a2b3010a87e3b6ade026dc24eb3488b0872c233308c12c9a65ea04776f89393531259e90de2fa153fdf8146a295a625db8e8bb7",
+  "sourceDirectory": "firefox-162.0.2",
   "application": "punctum",
   "applicationId": "{ec8030f7-c20a-464f-9b0e-13a3a9e97384}"
 }
